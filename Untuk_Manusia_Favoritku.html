@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Manusia Favoritku</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond untuk judul estetik & Plus Jakarta Sans untuk keterbacaan lembut -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDF8F5',
+                        peach: '#F7E1D7',
+                        roseSoft: '#EDAFB8',
+                        roseDeep: '#B56576',
+                        ink: '#4A3B3C',
+                        inkLight: '#7A6668'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Animasi & Efek Khusus */
+        body {
+            background: radial-gradient(circle at top left, #FDF8F5 0%, #F9EBE4 50%, #F4DCD6 100%);
+            color: #4A3B3C;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animasi Melayang Lembut pada Amplop */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Animasi Detak Jantung Halus pada Segel Lilin */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(181, 101, 118, 0.4); }
+            50% { transform: scale(1.06); box-shadow: 0 0 20px 6px rgba(181, 101, 118, 0.2); }
+        }
+        .wax-seal {
+            animation: softPulse 2.8s infinite ease-in-out;
+        }
+
+        /* Transisi Pembukaan Amplop & Kartu Surat */
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease-out;
+        }
+
+        /* Kursor Efek Mengetik */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #B56576;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animasi Peluk / Gelombang Hangat */
+        @keyframes warmRipple {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+        .hug-ripple {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(237,175,184,0.45) 0%, rgba(247,225,215,0) 70%);
+            pointer-events: none;
+            animation: warmRipple 1.8s ease-out forwards;
+            z-index: 40;
+        }
+
+        /* Tekstur Kertas Halus */
+        .paper-texture {
+            background-color: #FFFDFB;
+            background-image: radial-gradient(#E8D5CE 0.6px, transparent 0.6px);
+            background-size: 18px 18px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative selection:bg-roseSoft/40">
+
+    <!-- Canvas Latar Belakang untuk Partikel Kelopak Bunga & Cahaya Hangat -->
+    <canvas id="particleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Kontainer Utama -->
+    <main class="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center justify-center">
+
+        <!-- TAHAP 1: TAMPILAN AMPLOP PEMBUKA -->
+        <div id="envelopeScreen" class="w-full flex flex-col items-center text-center transition-all duration-700 ease-in-out">
+            <p class="text-sm uppercase tracking-[0.25em] text-roseDeep font-medium mb-3 opacity-90">
+                Ada Pesan Spesial Untukmu
+            </p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-8">
+                Untuk Manusia Favoritku
+            </h1>
+
+            <!-- Ilustrasi Amplop Interaktif (Seluruh area bisa diklik/disentuh) -->
+            <div id="envelopeWrapper" role="button" tabindex="0" aria-label="Buka Amplop Surat" class="animate-float cursor-pointer select-none group relative z-20 w-72 sm:w-80 h-48 sm:h-52 bg-gradient-to-br from-[#F9EAE4] to-[#F0D3C8] rounded-2xl shadow-[0_20px_50px_rgba(181,101,118,0.18)] border border-white/80 flex items-center justify-center transition-transform duration-300 hover:scale-[1.02] active:scale-95">
+                
+                <!-- Lipatan Samping & Bawah Amplop (pointer-events-none agar tidak menghalangi klik) -->
+                <svg class="absolute inset-0 w-full h-full rounded-2xl pointer-events-none z-10" viewBox="0 0 320 208" fill="none" preserveAspectRatio="none">
+                    <!-- Lipatan Kiri -->
+                    <path d="M0 0L160 112L0 208V0Z" fill="#F5DFD6" fill-opacity="0.75"/>
+                    <!-- Lipatan Kanan -->
+                    <path d="M320 0L160 112L320 208V0Z" fill="#F2D7CC" fill-opacity="0.75"/>
+                    <!-- Lipatan Bawah -->
+                    <path d="M0 208L160 98L320 208H0Z" fill="#FDF6F3"/>
+                </svg>
+
+                <!-- Tutup Atas Amplop (Flap) -->
+                <svg class="envelope-flap absolute top-0 left-0 w-full h-32 rounded-t-2xl pointer-events-none z-20 drop-shadow-sm" viewBox="0 0 320 128" fill="none" preserveAspectRatio="none">
+                    <path d="M0 0H320L160 118L0 0Z" fill="#EFE0D9"/>
+                </svg>
+
+                <!-- Segel Lilin Hati di Tengah -->
+                <div class="wax-seal pointer-events-none relative z-30 w-14 h-14 rounded-full bg-gradient-to-br from-roseDeep to-[#9E4759] flex items-center justify-center shadow-lg border-2 border-[#F4C2CB]/60 group-hover:brightness-110 transition">
+                    <svg class="w-6 h-6 text-cream fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Tombol Buka Pesan Utama & Cadangan -->
+            <button id="openLetterBtn" type="button" class="relative z-20 mt-9 px-8 py-4 rounded-full bg-roseDeep text-white font-medium text-sm sm:text-base tracking-wide shadow-[0_10px_25px_rgba(181,101,118,0.3)] hover:bg-[#9E4759] hover:shadow-[0_12px_30px_rgba(181,101,118,0.4)] active:scale-95 transition-all duration-300 flex items-center gap-2.5 cursor-pointer">
+                <span>Buka Surat Ini</span>
+                <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+            </button>
+            <p class="mt-3 text-xs text-inkLight/80">Ketuk amplop atau tombol di atas untuk membaca</p>
+        </div>
+
+        <!-- TAHAP 2: KARTU SURAT UTAMA (Tersembunyi di Awal) -->
+        <article id="letterCard" class="hidden opacity-0 translate-y-6 transition-all duration-700 ease-out w-full paper-texture rounded-3xl p-7 sm:p-11 shadow-[0_25px_60px_rgba(74,59,60,0.09)] border border-white relative z-20 overflow-hidden">
+            
+            <!-- Ornamen Sudut Lembut -->
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-peach/50 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-roseSoft/30 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Header Surat -->
+            <header class="text-center mb-7 relative z-10">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-peach/70 text-roseDeep mb-3">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+                    Untuk Manusia Favoritku
+                </h2>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-roseSoft to-transparent mx-auto mt-3"></div>
+            </header>
+
+            <!-- Isi Pesan dengan Efek Mengetik -->
+            <div class="relative z-10 min-h-[220px] sm:min-h-[195px] flex flex-col justify-center">
+                <p id="typedMessage" class="font-sans text-base sm:text-[17px] leading-[1.85] text-ink/90 text-center sm:text-left font-normal tracking-wide typing-cursor"></p>
+            </div>
+
+            <!-- Penutup & Tombol Interaktif (Muncul setelah selesai mengetik) -->
+            <footer id="letterFooter" class="opacity-0 translate-y-3 transition-all duration-700 mt-8 pt-6 border-t border-peach/80 relative z-10">
+                <p class="font-serif italic text-lg text-inkLight text-center mb-6">
+                    "Terima kasih sudah menjadi rumah paling hangat."
+                </p>
+
+                <!-- Tombol Aksi Interaktif -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <button id="hugBtn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-peach/80 hover:bg-peach text-ink font-medium text-sm transition-all duration-300 shadow-sm hover:shadow active:scale-95 flex items-center justify-center gap-2 border border-roseSoft/30 cursor-pointer">
+                        <span class="text-lg pointer-events-none">🤗</span>
+                        <span class="pointer-events-none">Peluk Virtual</span>
+                    </button>
+
+                    <button id="heartBtn" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-roseDeep hover:bg-[#9E4759] text-white font-medium text-sm transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+                        <span class="text-lg pointer-events-none">❤️</span>
+                        <span class="pointer-events-none">Kirim Balasan Hati</span>
+                    </button>
+                </div>
+
+                <!-- Notifikasi / Feedback Hangat (Pengganti alert) -->
+                <div id="feedbackToast" class="mt-5 text-center min-h-[24px] flex items-center justify-center">
+                    <span id="feedbackText" class="text-xs sm:text-sm font-medium text-roseDeep opacity-0 transition-opacity duration-500"></span>
+                </div>
+            </footer>
+        </article>
+
+    </main>
+
+    <script>
+        // ==========================================
+        // 1. KONFIGURASI PESAN & EFEK MENGETIK
+        // ==========================================
+        const fullMessage = "Aku ingin mengucapkan terima kasih yang sebesar-besarnya karena kamu tidak pernah pergi, bahkan saat aku berada di titik terendah dan sulit untuk dihadapi. Di saat dunia terasa begitu berat dan aku hampir menyerah, kehadiranmu selalu berhasil menjadi tempat sandaran yang paling nyaman untukku pulang. Terima kasih sudah sabar mendengarkan setiap keluh kesahku, memahami diamku, dan selalu ada tanpa menghakimi. Kamu bukan hanya sekadar tempat bercerita, tetapi benar-benar alasan terbesarku untuk bisa kembali tersenyum dan bangkit melangkah.";
+        
+        let charIndex = 0;
+        let isTyping = false;
+        let isOpened = false;
+
+        // Fungsi membuka amplop dan transisi ke kartu surat
+        function openLetter() {
+            if (isOpened) return;
+            isOpened = true;
+
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const envelopeScreen = document.getElementById('envelopeScreen');
+            const letterCard = document.getElementById('letterCard');
+
+            // Hentikan animasi melayang & buka flap amplop
+            envelopeWrapper.classList.remove('animate-float');
+            envelopeWrapper.classList.add('envelope-open');
+
+            // Ledakan partikel hati lembut saat amplop dibuka
+            const rect = envelopeWrapper.getBoundingClientRect();
+            spawnHeartParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+
+            // Transisi menyembunyikan layar amplop dan memunculkan kartu surat
+            setTimeout(() => {
+                envelopeScreen.classList.add('opacity-0', 'scale-95');
+                
+                setTimeout(() => {
+                    envelopeScreen.classList.add('hidden');
+                    letterCard.classList.remove('hidden');
+                    
+                    // Trigger reflow agar animasi transisi CSS berjalan mulus
+                    void letterCard.offsetWidth;
+                    
+                    letterCard.classList.remove('opacity-0', 'translate-y-6');
+                    letterCard.classList.add('opacity-100', 'translate-y-0');
+
+                    // Mulai efek mengetik setelah kartu tampil
+                    setTimeout(startTypingEffect, 400);
+                }, 450);
+            }, 550);
+        }
+
+        // Fungsi mengetik teks perlahan dengan jeda alami pada tanda baca
+        function startTypingEffect() {
+            if (isTyping) return;
+            isTyping = true;
+            const typedElement = document.getElementById('typedMessage');
+            const letterFooter = document.getElementById('letterFooter');
+
+            function typeNextChar() {
+                if (charIndex < fullMessage.length) {
+                    const currentChar = fullMessage.charAt(charIndex);
+                    typedElement.textContent += currentChar;
+                    charIndex++;
+
+                    // Jeda sedikit lebih lama pada koma dan titik agar terasa emosional
+                    let delay = 32;
+                    if (currentChar === ',') delay = 220;
+                    else if (currentChar === '.') delay = 420;
+
+                    setTimeout(typeNextChar, delay);
+                } else {
+                    // Selesai mengetik: hilangkan kursor & tampilkan tombol interaktif
+                    typedElement.classList.remove('typing-cursor');
+                    letterFooter.classList.remove('opacity-0', 'translate-y-3');
+                    letterFooter.classList.add('opacity-100', 'translate-y-0');
+                }
+            }
+
+            typeNextChar();
+        }
+
+        // ==========================================
+        // 2. INTERAKSI TOMBOL PELUK & BALASAN HATI
+        // ==========================================
+        let toastTimeout;
+        function showFeedback(message) {
+            const feedbackText = document.getElementById('feedbackText');
+            feedbackText.textContent = message;
+            feedbackText.classList.remove('opacity-0');
+            feedbackText.classList.add('opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                feedbackText.classList.remove('opacity-100');
+                feedbackText.classList.add('opacity-0');
+            }, 4000);
+        }
+
+        function sendVirtualHug(event) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+
+            // Buat 3 gelombang cahaya hangat bertahap
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const ripple = document.createElement('div');
+                    ripple.className = 'hug-ripple';
+                    const size = 180;
+                    ripple.style.width = `${size}px`;
+                    ripple.style.height = `${size}px`;
+                    ripple.style.left = `${x - size / 2}px`;
+                    ripple.style.top = `${y - size / 2}px`;
+                    document.body.appendChild(ripple);
+
+                    setTimeout(() => ripple.remove(), 1850);
+                }, i * 250);
+            }
+
+            showFeedback("Pelukan hangat terkirim! Semoga harimu selalu terasa ringan 🤗✨");
+        }
+
+        function sendHeartBurst(event) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+
+            spawnHeartParticles(x, y, 24);
+            showFeedback("Terima kasih! Balasan hatimu sudah tersimpan dengan hangat ❤️");
+        }
+
+        // ==========================================
+        // 3. SISTEM PARTIKEL LATAR BELAKANG (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstHearts = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Kelas Partikel Kelopak & Cahaya Melayang
+        class AmbientParticle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                this.size = Math.random() * 5 + 2.5;
+                this.speedY = Math.random() * 0.6 + 0.25;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.45 + 0.15;
+                this.isPetal = Math.random() > 0.45;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.02;
+                this.color = this.isPetal ? '#EDAFB8' : '#FFF8F3';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.3;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                if (this.isPetal) {
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                } else {
+                    ctx.arc(0, 0, this.size * 0.7, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Kelas Semburan Hati Interaktif
+        class BurstHeart {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 4.5 + 1.5;
+                this.vx = Math.cos(angle) * velocity;
+                this.vy = Math.sin(angle) * velocity - 2;
+                this.size = Math.random() * 8 + 8;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.012;
+                this.color = Math.random() > 0.5 ? '#B56576' : '#E56B6F';
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.06; // Gravitasi lembut
+                this.alpha -= this.decay;
+            }
+            draw() {
+                if (this.alpha <= 0) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+                const s = this.size / 16;
+                ctx.scale(s, s);
+                ctx.beginPath();
+                ctx.moveTo(0, 4);
+                ctx.bezierCurveTo(0, -3, -10, -3, -10, 4);
+                ctx.bezierCurveTo(-10, 10, 0, 15, 0, 18);
+                ctx.bezierCurveTo(0, 15, 10, 10, 10, 4);
+                ctx.bezierCurveTo(10, -3, 0, -3, 0, 4);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function spawnHeartParticles(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                burstHearts.push(new BurstHeart(x, y));
+            }
+        }
+
+        // Inisialisasi Partikel Ambient
+        for (let i = 0; i < 32; i++) {
+            particles.push(new AmbientParticle());
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                burstHearts[i].update();
+                burstHearts[i].draw();
+                if (burstHearts[i].alpha <= 0) {
+                    burstHearts.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        // ==========================================
+        // 4. INISIALISASI EVENT LISTENER (CLICK & TOUCH)
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const openLetterBtn = document.getElementById('openLetterBtn');
+            const hugBtn = document.getElementById('hugBtn');
+            const heartBtn = document.getElementById('heartBtn');
+
+            // Event klik & sentuh pada amplop
+            envelopeWrapper.addEventListener('click', openLetter);
+            envelopeWrapper.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLetter();
+                }
+            });
+
+            // Event klik pada tombol pembuka surat
+            openLetterBtn.addEventListener('click', openLetter);
+
+            // Event klik pada tombol interaktif di dalam surat
+            hugBtn.addEventListener('click', sendVirtualHug);
+            heartBtn.addEventListener('click', sendHeartBurst);
+
+            // Mulai animasi partikel latar belakang
+            animateCanvas();
+        });
+    </script>
+</body>
+</html>
